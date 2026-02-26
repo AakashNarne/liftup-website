@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Admin Dashboard</h1>
+
+<h2>Analytics</h2>
+<div class="stats">
+  <div class="stat"><h3>{{ analytics.total }}</h3><p>Total</p></div>
+  <div class="stat"><h3>{{ analytics.approved }}</h3><p>Approved</p></div>
+  <div class="stat"><h3>{{ analytics.pending }}</h3><p>Pending</p></div>
+  <div class="stat"><h3>{{ analytics.flagged }}</h3><p>Flagged</p></div>
+  <div class="stat"><h3>{{ analytics.rejected }}</h3><p>Rejected</p></div>
+  <div class="stat"><h3>{{ analytics.reported }}</h3><p>Reported</p></div>
+  <div class="stat"><h3>{{ analytics.hidden }}</h3><p>Auto-Hidden</p></div>
+  <div class="stat"><h3>{{ analytics.middle }}</h3><p>Middle School</p></div>
+  <div class="stat"><h3>{{ analytics.high }}</h3><p>High School</p></div>
+  <div class="stat"><h3>{{ analytics.teachers }}</h3><p>Teachers</p></div>
+</div>
+
+<hr>
+
+<div class="admin-cards">
+  {% for id, s in submissions %}
+  <div class="admin-card
+      {% if s.flagged %} flagged{% endif %}
+      {% if s.reported %} reported{% endif %}
+      {% if s.hidden %} hidden{% endif %}
+  " data-id="{{ id }}">
+
+    <p><strong>{{ s.name or "Anonymous" }}</strong></p>
+
+    <p class="message-text">{{ s.message }}</p>
+
+    <p class="admin-meta">
+      For {{ s.recipient_name }}
+      • {{ s.school_level|capitalize }}
+      • {{ s.recipient_type|capitalize }}
+    </p>
+
+    <div class="admin-flags">
+      {% if s.reported %}
+        <p style="color:#d9534f;">⚠ Reported ({{ s.report_count }} times)</p>
+      {% endif %}
+      {% if s.hidden %}
+        <p style="color:#d9534f;">🚫 Auto-hidden</p>
+      {% endif %}
+      {% if s.status == "flagged" or s.profanity_flagged %}
+        <p style="color:#f0ad4e;">🛑 Flagged for review</p>
+      {% endif %}
+    </div>
+
+    <!-- Admin actions (AJAX, no reload) -->
+    <div class="admin-actions">
+      <button class="approve" onclick="approveMessage('{{ id }}', this)">
+        Approve
+      </button>
+      <button class="reject" onclick="rejectMessage('{{ id }}', this)">
+        Reject
+      </button>
+    </div>
+
+  </div>
+  {% endfor %}
+</div>
+
+<!-- Admin moderation JavaScript -->
+<script>
+function approveMessage(id, btn) {
+  fetch(`/approve/${id}`, {
+    method: "POST"
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (!data.success) return;
+
+    const card = btn.closest(".admin-card");
+    card.remove(); // remove from admin instantly
+  });
+}
+
+function rejectMessage(id, btn) {
+  if (!confirm("Are you sure you want to reject this message?")) return;
+
+  fetch(`/reject/${id}`, {
+    method: "POST"
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (!data.success) return;
+
+    const card = btn.closest(".admin-card");
+    card.remove(); // remove from admin instantly
+  });
+}
+</script>
+
+{% endblock %}
+c

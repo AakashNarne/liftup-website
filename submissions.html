@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="submissions-page">
+  <h1>Messages of Appreciation</h1>
+
+  <h2>Middle School</h2>
+  <div class="submission-grid">
+    {% for s in middle_messages %}
+      <div class="submission-card">
+        <p class="message">“{{ s.message }}”</p>
+        <span class="author">
+          — {{ "Anonymous" if s.anonymous else s.name }}
+          {% if s.recipient_name %} | For {{ s.recipient_name }}{% endif %}
+        </span>
+      </div>
+    {% endfor %}
+  </div>
+
+  <h2 style="margin-top:60px;">High School</h2>
+  <div class="submission-grid">
+    {% for s in high_messages %}
+      <div class="submission-card">
+        <p class="message">“{{ s.message }}”</p>
+        <span class="author">
+          — {{ "Anonymous" if s.anonymous else s.name }}
+          {% if s.recipient_name %} | For {{ s.recipient_name }}{% endif %}
+        </span>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% endblock %}

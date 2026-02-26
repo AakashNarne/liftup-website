@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Middle School Messages</h1>
+
+{% if error is defined and error %}
+  <p style="color:red; font-weight:600;">{{ error }}</p>
+{% endif %}
+
+<form method="POST" class="styled-form">
+  <label>Recipient Name *</label>
+  <input type="text" name="recipient_name" required>
+
+  <label>Your Name (optional)</label>
+  <input type="text" name="name">
+
+  <label>Message</label>
+  <textarea name="message" required></textarea>
+  
+  <button type="submit" class="btn-primary">Send</button>
+</form>
+
+<hr>
+
+{% if messages is defined and messages %}
+  <div class="submission-grid">
+    {% for s in messages %}
+      <div class="submission-card">
+        <p class="message">“{{ s.message }}”</p>
+
+        <span class="author">
+          — {{ "Anonymous" if s.anonymous else s.name }}
+          | For {{ s.recipient_name }}
+        </span>
+
+        <form method="POST" action="/report/{{ s.id }}">
+          <button type="submit" class="report-btn">Report</button>
+        </form>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p style="opacity:0.7;">No messages yet. Be the first to lift someone up.</p>
+{% endif %}
+
+{% if next_cursor %}
+  <div class="pagination">
+    <a class="btn-secondary" href="?last={{ next_cursor }}">Next</a>
+  </div>
+{% endif %}
+
+{% endblock %}

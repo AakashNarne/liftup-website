@@ -1,0 +1,5 @@
+flask
+gunicorn
+google.api_core.exceptions
+dotenv
+firebase_admin

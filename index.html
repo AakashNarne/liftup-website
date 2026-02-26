@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>Lifting Our School Community</h1>
+    <p>
+      A safe, student-driven platform where appreciation, encouragement,
+      and meaningful support strengthen relationships across our school.
+    </p>
+    <a href="{{ url_for('middle_school') }}" class="btn-primary">
+      Share a Message
+    </a>
+  </div>
+
+  <div class="hero-cards">
+    <div class="card"></div>
+    <div class="card small"></div>
+  </div>
+</section>
+
+<section class="vision">
+  <h2>Our Vision</h2>
+  <p>
+    This platform was created to empower students to uplift teachers and peers
+    through positive communication. Every message is moderated to ensure a
+    respectful and supportive environment.
+  </p>
+</section>
+
+<section class="stats">
+  <div class="stat">
+    <h3>{{ total_messages }}</h3>
+    <p>Messages Shared</p>
+  </div>
+
+  <div class="stat">
+    <h3>{{ school_sections }}</h3>
+    <p>School Sections</p>
+  </div>
+
+  <div class="stat">
+    <h3>100%</h3>
+    <p>Moderated</p>
+  </div>
+
+  <div class="stat">
+    <h3>∞</h3>
+    <p>Positive Impact</p>
+  </div>
+</section>
+
+{% endblock %}

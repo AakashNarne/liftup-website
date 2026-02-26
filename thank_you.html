@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Thank You!</h2>
+
+{% if name %}
+<p><strong>{{ name }}</strong>, your message has been sent.</p>
+{% else %}
+<p>Your message has been sent.</p>
+{% endif %}
+
+<p><em>"{{ message }}"</em></p>
+
+<a href="/">Return to Home</a>
+{% endblock %}

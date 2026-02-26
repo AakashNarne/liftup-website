@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>LiftUp</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Playful game-style heading font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="nav-container">
+    <div class="logo">LiftUp</div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/middle-school">Middle School</a>
+        <a href="/high-school">High School</a>
+        <a href="/teachers">Teachers</a>
+        <a href="/login">Admin</a>
+    </nav>
+
+  </div>
+</header>
+
+<main class="page-content">
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <p>© School Community Project • Lifting Others Up</p>
+</footer>
+
+<script>
+  const toggle = document.getElementById("themeToggle");
+  const body = document.body;
+
+  if (localStorage.getItem("theme") === "dark") {
+    body.classList.add("dark");
+    toggle.textContent = "☀️";
+  }
+
+  toggle.addEventListener("click", () => {
+    body.classList.toggle("dark");
+    const dark = body.classList.contains("dark");
+    localStorage.setItem("theme", dark ? "dark" : "light");
+    toggle.textContent = dark ? "☀️" : "🌙";
+  });
+</script>
+
+</body>
+</html>
